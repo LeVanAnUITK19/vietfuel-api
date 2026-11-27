@@ -34,6 +34,8 @@
 import * as cheerio from 'cheerio';
 import { parsePrice, deduplicate, toISODate, pickMostLikelyPriceDate } from './utils.js';
 
+const UPSTREAM_TIMEOUT_MS = 3500;
+
 const HTTP_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -54,6 +56,7 @@ const PLX_API_URL = 'https://portals.petrolimex.com.vn/~apis/portals/cms.item/se
  */
 async function fetchFromPLXApi() {
   const r = await fetch(PLX_API_URL, {
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
       'Accept': 'application/json',
@@ -92,7 +95,7 @@ async function fetchFromPLXApi() {
  * Tier 1: Cào bảng giá Petrolimex từ GiaXangHomNay (SSR HTML).
  */
 async function fetchFromGXHN() {
-  const r = await fetch('https://giaxanghomnay.com', { headers: HTTP_HEADERS });
+  const r = await fetch('https://giaxanghomnay.com', { headers: HTTP_HEADERS, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
   if (!r.ok) throw new Error(`HTTP ${r.status} từ GiaXangHomNay`);
   const html = await r.text();
   const $ = cheerio.load(html);
@@ -138,7 +141,7 @@ async function fetchFromGXHN() {
  * Tier 2: Cào bảng giá từ WebGia (SSR HTML, mirror độc lập).
  */
 async function fetchFromWebGia() {
-  const r = await fetch('https://webgia.com/gia-xang-dau/petrolimex', { headers: HTTP_HEADERS });
+  const r = await fetch('https://webgia.com/gia-xang-dau/petrolimex', { headers: HTTP_HEADERS, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
   if (!r.ok) throw new Error(`HTTP ${r.status} từ WebGia`);
   const html = await r.text();
   const $ = cheerio.load(html);
