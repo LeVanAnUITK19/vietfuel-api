@@ -17,17 +17,17 @@ directory = "public"
 # ──────────────────────────────────────────────────────────────────────────────
 [[kv_namespaces]]
 binding = "FUEL_CACHE"
-id = "YOUR_KV_NAMESPACE_ID_HERE"
+id = "041f111eabd84d3db05c45910c98ee79"
 
 # ── CLOUDFLARE D1 (Lịch sử giá) ────────────────────────────────────────────────
 # 1. Tạo DB: npx wrangler d1 create vietfuel-history
 # 2. Cập nhật database_id bên dưới
 # 3. Chạy schema: npx wrangler d1 execute vietfuel-history --file=./backend/src/db/schema.sql
 # ──────────────────────────────────────────────────────────────────────────────
-[[d1_databases]]
-binding = "DB"
-database_name = "vietfuel-history"
-database_id = "YOUR_D1_DATABASE_ID_HERE"
+#[[d1_databases]]
+#binding = "DB"
+#database_name = "vietfuel-history"
+#database_id = "YOUR_D1_DATABASE_ID_HERE"
 
 # Lịch chạy Cron Job (Theo Nghị định 80/2023/NĐ-CP)
 # Giờ UTC (Cloudflare dùng UTC), giờ VN = UTC + 7
